@@ -1,0 +1,24 @@
+﻿server:
+  port: 8081
+
+spring:
+  application:
+    name: aegis-incident-service
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+        register-enabled: false
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+
+agentGateway:
+  baseUrl: ${AGENT_GATEWAY_BASE_URL:http://127.0.0.1:8090}
+
+decisionService:
+  baseUrl: ${DECISION_SERVICE_BASE_URL:http://127.0.0.1:8082}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

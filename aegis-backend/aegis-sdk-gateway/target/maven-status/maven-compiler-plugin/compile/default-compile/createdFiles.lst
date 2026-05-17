@@ -1,0 +1,17 @@
+com\aegisops\sdkgateway\model\CommandDispatchRequest.class
+com\aegisops\sdkgateway\ws\SdkSessionRegistry.class
+com\aegisops\sdkgateway\config\WebSocketConfig$InstanceKeyInterceptor.class
+com\aegisops\sdkgateway\model\SdkConfigResponse.class
+com\aegisops\sdkgateway\model\SdkRegisterRequest.class
+com\aegisops\sdkgateway\service\SdkGatewayService.class
+com\aegisops\sdkgateway\controller\SdkGatewayController.class
+com\aegisops\sdkgateway\model\ErrorResponse.class
+com\aegisops\sdkgateway\ws\SdkChannelHandler.class
+com\aegisops\sdkgateway\controller\CommandController.class
+com\aegisops\sdkgateway\model\SdkRegisterResponse.class
+com\aegisops\sdkgateway\config\WebSocketConfig.class
+com\aegisops\sdkgateway\model\EventAckResponse.class
+com\aegisops\sdkgateway\model\EventEnvelope.class
+com\aegisops\sdkgateway\model\SdkInstanceRecord.class
+com\aegisops\sdkgateway\AegisSdkGatewayApplication.class
+com\aegisops\sdkgateway\controller\HealthController.class

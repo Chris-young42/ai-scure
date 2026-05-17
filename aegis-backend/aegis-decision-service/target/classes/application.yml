@@ -1,0 +1,18 @@
+﻿server:
+  port: 8082
+
+spring:
+  application:
+    name: aegis-decision-service
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+        register-enabled: false
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

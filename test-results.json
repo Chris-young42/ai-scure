@@ -1,0 +1,58 @@
+﻿[
+    {
+        "name":  "SDK Register",
+        "method":  "POST",
+        "url":  "/sdk/v1/register",
+        "ok":  true,
+        "status":  200,
+        "detail":  "{\"accessToken\":\"a4ae420a-f03b-411b-acbb-4ca1f0271a13\",\"expiresAt\":\"2026-05-17T11:12:20.630644800Z\",\"wsEndpoint\":\"/sdk/v1/channel\"}"
+    },
+    {
+        "name":  "SDK Config",
+        "method":  "GET",
+        "url":  "/sdk/v1/config",
+        "ok":  true,
+        "status":  200,
+        "detail":  "{\"tenantId\":\"tenant-a\",\"projectId\":\"payment-service\",\"instanceId\":\"inst-01\",\"executionMode\":\"semiAuto\",\"riskThreshold\":0.7,\"enableAegisHook\":true,\"heartbeatIntervalSeconds\":30}"
+    },
+    {
+        "name":  "SDK Events",
+        "method":  "POST",
+        "url":  "/sdk/v1/events",
+        "ok":  false,
+        "status":  "-1",
+        "detail":  "The remote server returned an error: (400) Bad Request."
+    },
+    {
+        "name":  "WS Channel + Dispatch",
+        "method":  "WS/POST",
+        "url":  "/sdk/v1/channel + /sdk/v1/commands/dispatch",
+        "ok":  false,
+        "status":  "-1",
+        "detail":  "Cannot add type. One or more required assemblies are missing."
+    },
+    {
+        "name":  "Hook Fail Path",
+        "method":  "POST",
+        "url":  "/hook/v1/dispatch",
+        "ok":  false,
+        "status":  "-1",
+        "detail":  "The remote server returned an error: (400) Bad Request."
+    },
+    {
+        "name":  "Hook Success Path",
+        "method":  "POST",
+        "url":  "/hook/v1/dispatch",
+        "ok":  false,
+        "status":  "-1",
+        "detail":  "The remote server returned an error: (400) Bad Request."
+    },
+    {
+        "name":  "Incident Intake",
+        "method":  "POST",
+        "url":  "/api/v1/incidents/intake",
+        "ok":  false,
+        "status":  "-1",
+        "detail":  "The remote server returned an error: (500) Internal Server Error."
+    }
+]

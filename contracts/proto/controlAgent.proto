@@ -1,0 +1,174 @@
+﻿syntax = "proto3";
+
+package aegisops.contract.v1;
+
+option java_multiple_files = true;
+option java_package = "com.aegisops.contract.v1";
+option java_outer_classname = "ControlAgentProto";
+
+service ControlAgentService {
+  rpc StartIncidentAnalysis(StartIncidentAnalysisRequest) returns (StartIncidentAnalysisResponse);
+  rpc GetTaskStatus(GetTaskStatusRequest) returns (GetTaskStatusResponse);
+  rpc SubmitHumanDecision(SubmitHumanDecisionRequest) returns (SubmitHumanDecisionResponse);
+}
+
+service AgentCallbackService {
+  rpc PublishRootCauseReport(PublishRootCauseReportRequest) returns (PublishReportAck);
+  rpc PublishFixProposal(PublishFixProposalRequest) returns (PublishReportAck);
+  rpc PublishValidationReport(PublishValidationReportRequest) returns (PublishReportAck);
+}
+
+message RequestMetadata {
+  string traceId = 1;
+  string idempotencyKey = 2;
+  string requester = 3;
+  int64 requestTimestampMs = 4;
+}
+
+message ResponseMetadata {
+  string traceId = 1;
+  string requestId = 2;
+  int64 responseTimestampMs = 3;
+}
+
+message ErrorDetail {
+  string errorCode = 1;
+  string errorMessage = 2;
+  bool retryable = 3;
+}
+
+message EvidenceRef {
+  string evidenceId = 1;
+  string evidenceType = 2;
+  string referenceUri = 3;
+}
+
+message StartIncidentAnalysisRequest {
+  RequestMetadata metadata = 1;
+  string incidentId = 2;
+  repeated EvidenceRef evidenceRefs = 3;
+  string policyProfile = 4;
+}
+
+message StartIncidentAnalysisResponse {
+  ResponseMetadata metadata = 1;
+  string taskId = 2;
+  string acceptedAt = 3;
+  bool accepted = 4;
+  ErrorDetail error = 5;
+}
+
+enum TaskStatus {
+  TASK_STATUS_UNSPECIFIED = 0;
+  TASK_STATUS_QUEUED = 1;
+  TASK_STATUS_RUNNING = 2;
+  TASK_STATUS_WAITING_HUMAN_DECISION = 3;
+  TASK_STATUS_SUCCEEDED = 4;
+  TASK_STATUS_FAILED = 5;
+  TASK_STATUS_CANCELLED = 6;
+}
+
+message GetTaskStatusRequest {
+  RequestMetadata metadata = 1;
+  string taskId = 2;
+}
+
+message GetTaskStatusResponse {
+  ResponseMetadata metadata = 1;
+  string taskId = 2;
+  TaskStatus taskStatus = 3;
+  int32 progressPercent = 4;
+  string lastUpdateAt = 5;
+  ErrorDetail error = 6;
+}
+
+enum HumanDecision {
+  HUMAN_DECISION_UNSPECIFIED = 0;
+  HUMAN_DECISION_APPROVE = 1;
+  HUMAN_DECISION_REJECT = 2;
+}
+
+message SubmitHumanDecisionRequest {
+  RequestMetadata metadata = 1;
+  string incidentId = 2;
+  HumanDecision decision = 3;
+  string reason = 4;
+  string operatorId = 5;
+}
+
+message SubmitHumanDecisionResponse {
+  ResponseMetadata metadata = 1;
+  bool accepted = 2;
+  string nextState = 3;
+  ErrorDetail error = 4;
+}
+
+message RootCauseCandidate {
+  string candidateId = 1;
+  string title = 2;
+  string detail = 3;
+  double confidence = 4;
+  repeated string evidenceIds = 5;
+}
+
+message RootCauseReport {
+  string reportId = 1;
+  string incidentId = 2;
+  repeated RootCauseCandidate candidates = 3;
+  string summary = 4;
+  string generatedAt = 5;
+}
+
+message PublishRootCauseReportRequest {
+  RequestMetadata metadata = 1;
+  RootCauseReport rootCauseReport = 2;
+}
+
+message FixProposal {
+  string proposalId = 1;
+  string incidentId = 2;
+  string changeSummary = 3;
+  string patchReference = 4;
+  double riskScore = 5;
+  string rollbackPlan = 6;
+  string generatedAt = 7;
+}
+
+message PublishFixProposalRequest {
+  RequestMetadata metadata = 1;
+  FixProposal fixProposal = 2;
+}
+
+message TestResultItem {
+  string testSuite = 1;
+  int32 totalCount = 2;
+  int32 passedCount = 3;
+  int32 failedCount = 4;
+}
+
+message LoadMetricItem {
+  string metricName = 1;
+  double baselineValue = 2;
+  double currentValue = 3;
+  string unit = 4;
+}
+
+message ValidationReport {
+  string reportId = 1;
+  string incidentId = 2;
+  repeated TestResultItem testResults = 3;
+  repeated LoadMetricItem loadMetrics = 4;
+  string regressionConclusion = 5;
+  string generatedAt = 6;
+}
+
+message PublishValidationReportRequest {
+  RequestMetadata metadata = 1;
+  ValidationReport validationReport = 2;
+}
+
+message PublishReportAck {
+  ResponseMetadata metadata = 1;
+  bool accepted = 2;
+  ErrorDetail error = 3;
+}

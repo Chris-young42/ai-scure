@@ -1,0 +1,48 @@
+# Aegis SDK 实例配置规范（aegisSdk.yaml）
+
+```yaml
+version: v1
+tenantId: tenant-a
+projectId: payment-service
+instanceId: inst-01
+
+gateway:
+  httpBaseUrl: https://aegis.example.com
+  wsUrl: wss://aegis.example.com/sdk/v1/channel
+
+auth:
+  instanceKey: replace-with-issued-key
+  tokenRefreshSeconds: 300
+
+transport:
+  mode: http_ws
+  requestTimeoutMs: 3000
+  maxRetries: 3
+  backoffMs: [1000, 2000, 4000]
+
+telemetry:
+  enableLogs: true
+  enableMetrics: true
+  enableTraces: true
+  sampleRate: 1.0
+
+policy:
+  executionMode: semiAuto # manual | semiAuto | auto
+  riskThreshold: 0.7
+
+aegisHook:
+  enabled: true
+  endpointPath: /internal/aegis/hook
+  secret: replace-with-hook-secret
+  verifySignature: true
+
+heartbeat:
+  intervalSeconds: 30
+  timeoutSeconds: 10
+```
+
+## 字段约束
+
+- `tenantId/projectId/instanceId` 必填。
+- `executionMode=auto` 时必须显式设置 `riskThreshold`。
+- `aegisHook.enabled=true` 时必须配置 `secret`。

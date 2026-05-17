@@ -1,0 +1,6 @@
+com\aegisops\sdk\AegisWsClient$SimpleListener.class
+com\aegisops\sdk\EventEnvelope.class
+com\aegisops\sdk\AegisHttpClient.class
+com\aegisops\sdk\AegisWsClient.class
+com\aegisops\sdk\AegisHookSigner.class
+com\aegisops\sdk\SdkConfig.class

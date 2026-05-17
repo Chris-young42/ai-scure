@@ -1,0 +1,7 @@
+﻿feat: new feature
+fix: bug fix
+chore: maintenance
+docs: docs only
+refactor: code change without behavior change
+test: tests
+ci: pipeline

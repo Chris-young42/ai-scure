@@ -1,0 +1,16 @@
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\AegisSdkGatewayApplication.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\config\WebSocketConfig.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\controller\CommandController.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\controller\HealthController.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\controller\SdkGatewayController.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\model\CommandDispatchRequest.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\model\ErrorResponse.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\model\EventAckResponse.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\model\EventEnvelope.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\model\SdkConfigResponse.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\model\SdkInstanceRecord.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\model\SdkRegisterRequest.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\model\SdkRegisterResponse.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\service\SdkGatewayService.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\ws\SdkChannelHandler.java
+D:\Project\ai-scure\aegis-backend\aegis-sdk-gateway\src\main\java\com\aegisops\sdkgateway\ws\SdkSessionRegistry.java

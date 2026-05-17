@@ -1,0 +1,7 @@
+com\aegisops\hookservice\model\HookDeliveryResult.class
+com\aegisops\hookservice\controller\HealthController.class
+com\aegisops\hookservice\AegisHookServiceApplication.class
+com\aegisops\hookservice\model\HookDispatchRequest.class
+com\aegisops\hookservice\controller\HookController.class
+com\aegisops\hookservice\model\ErrorResponse.class
+com\aegisops\hookservice\service\HookService.class

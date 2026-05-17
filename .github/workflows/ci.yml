@@ -1,0 +1,65 @@
+﻿name: ci
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["*"]
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate proto exists
+        run: test -f contracts/proto/controlAgent.proto
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aegis-backend
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build backend modules
+        run: mvn -B -ntp clean package
+
+  agentGateway:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aegis-agent-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install package
+        run: pip install -e .
+      - name: Run basic check
+        run: python -c "import app.main; print('ok')"
+
+  ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aegis-ui
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: aegis-ui/package.json
+      - name: Install deps
+        run: npm install
+      - name: Build
+        run: npm run build

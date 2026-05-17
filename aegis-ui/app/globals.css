@@ -1,0 +1,30 @@
+﻿:root {
+  --bg: #f3f5f7;
+  --fg: #0f172a;
+  --card: #ffffff;
+  --accent: #0f766e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, #dff5f1, var(--bg));
+  color: var(--fg);
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.panel {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+}
