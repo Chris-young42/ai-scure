@@ -3,16 +3,32 @@
 ## Prerequisites
 
 - JDK 21
-- Maven 3.9+
-- Python 3.11+
+- Maven 3.9+ (backend)
 - Node.js 20+
+- `uv` (agent gateway)
+
+## One-Command Startup (Windows PowerShell)
+
+```powershell
+.\scripts\start-dev.ps1
+```
+
+Optional switches:
+
+- `-SkipBackend`
+- `-SkipHookService`
+- `-SkipAgentGateway`
+- `-SkipUi`
+
+Logs are written to `.logs/dev/`.
 
 ## Run Backend Microservices
 
 ```bash
 cd aegis-backend
 mvn -pl aegis-incident-service spring-boot:run
-mvn -pl aegis-decision-service spring-boot:run`nmvn -pl aegis-sdk-gateway spring-boot:run
+mvn -pl aegis-decision-service spring-boot:run
+mvn -pl aegis-sdk-gateway spring-boot:run
 ```
 
 Environment:
@@ -24,10 +40,7 @@ Environment:
 
 ```bash
 cd aegis-agent-gateway
-python -m venv .venv
-. .venv/Scripts/activate
-pip install -e .
-uvicorn app.main:app --reload --port 8090
+uv run uvicorn app.main:app --reload --port 8090
 ```
 
 ## Run UI

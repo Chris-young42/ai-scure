@@ -23,6 +23,7 @@ out/
 
 # Logs
 *.log
+.logs/
 
 # Env
 .env
